@@ -62,7 +62,9 @@
       { "name": "Howard Hughes Medical Institute", "url": "https://www.hhmi.org/" },
       { "name": "National Institutes of Health", "url": "https://www.nih.gov/" },
       { "name": "Michael J. Fox Foundation for Parkinson's Research", "url": "https://www.michaeljfox.org/" },
-      { "name": "Homeworld Collective", "url": "https://www.homeworld.bio/" }
+      { "name": "Homeworld Collective", "url": "https://www.homeworld.bio/" },
+      { "name": "UC San Diego", "url": "https://ucsd.edu/" },
+      { "name": "UC San Diego Gene Therapy Initiative", "url": "https://genetherapy.ucsd.edu/" }
     ]
   }
 }
