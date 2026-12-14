@@ -726,3 +726,4 @@ a.area-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2p
 /* Join us page */
 .join-section { max-width: 760px; margin-top: 32px; }
 .join-section h2 { margin-bottom: 8px; }
+.floor-plan-after-photos { margin-top: 32px; }
