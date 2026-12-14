@@ -504,6 +504,13 @@
       ]
     },
     {
+      "title": "Lab pets",
+      "pets": true,
+      "members": [
+        { "name": "Smokey", "photo": "assets/img/pets/smokey.jpg" }
+      ]
+    },
+    {
       "title": "Alumni",
       "alumni": true,
       "members": [

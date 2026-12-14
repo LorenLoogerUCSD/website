@@ -27,6 +27,7 @@
       { href: "resources.html", label: "Resources" },
       { href: "people.html", label: "People" },
       { href: "publications.html", label: "Publications" },
+      { href: "join.html", label: "Join us" },
       { href: "contact.html", label: "Contact" }
     ]
   };
@@ -265,7 +266,7 @@
         (g.members || []).forEach(function (m) { target.appendChild(featuredPerson(m)); });
       });
 
-      var categories = groups.filter(function (g) { return !g.featured && !g.alumni && (g.members || []).length; });
+      var categories = groups.filter(function (g) { return !g.featured && !g.alumni && !g.pets && (g.members || []).length; });
       var everyone = [];
       categories.forEach(function (g) {
         (g.members || []).forEach(function (m) { everyone.push({ person: m, category: slugify(g.title) }); });
@@ -312,6 +313,14 @@
         target.appendChild(grid);
         select(window.location.hash.replace("#", "") || "all", false);
       }
+
+      // Lab pets: photo + name tiles, not linked to a profile.
+      groups.filter(function (g) { return g.pets && (g.members || []).length; }).forEach(function (g) {
+        target.appendChild(el("h2", { class: "pets-heading", text: g.title }));
+        target.appendChild(el("div", { class: "grid people-grid pets-grid" }, g.members.map(function (m) {
+          return el("div", { class: "card person pet" }, [personPhoto(m, "photo"), el("h3", { text: m.name })]);
+        })));
+      });
 
       groups.filter(function (g) { return g.alumni && (g.members || []).length; }).forEach(function (g) {
         target.appendChild(el("h2", { class: "alumni-heading", text: g.title }));
@@ -538,7 +547,7 @@
       // Bold every current lab member on the main Publications page.
       var labNames = [];
       (results[1].groups || []).forEach(function (g) {
-        if (g.alumni) return;
+        if (g.alumni || g.pets) return;
         (g.members || []).forEach(function (m) { labNames = labNames.concat(pubNames(m)); });
       });
 
@@ -654,6 +663,20 @@
             r.description ? " — " + r.description : null
           ]);
         })));
+      }
+
+      // Funding acknowledgments, at the bottom of the page (text, no logos).
+      var funding = data.funding;
+      if (funding && (funding.sources || []).length) {
+        var section = el("section", { class: "funding" }, [el("h2", { text: "Funding" })]);
+        paragraphs(funding.intro).forEach(function (t) { section.appendChild(el("p", { text: t })); });
+        section.appendChild(el("ul", { class: "funding-list" }, funding.sources.map(function (f) {
+          return el("li", null, [
+            f.url ? el("a", { href: f.url, text: f.name }) : el("strong", { text: f.name }),
+            f.detail ? el("span", { class: "funding-detail", text: " · " + f.detail }) : null
+          ]);
+        })));
+        target.appendChild(section);
       }
     }).catch(function (err) { showError(target, err); });
   }

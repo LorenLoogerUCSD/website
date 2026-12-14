@@ -692,3 +692,37 @@ a.area-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2p
 }
 .resource-card h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .resource-card .deposit { font-weight: 400; color: var(--muted); }
+
+/* People page: lab pets (simple tiles, no profile link) */
+.pets-heading { margin-top: 48px; }
+.pets-grid { margin-top: 16px; }
+.pet .photo { object-position: center; }
+
+/* Research page: funding acknowledgments */
+.funding { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); max-width: 760px; }
+.funding h2 { margin-top: 0; }
+.funding p { color: var(--muted); }
+.funding-list { padding-left: 20px; }
+.funding-list li { margin-bottom: 6px; }
+.funding-detail { color: var(--muted); }
+
+/* Contact page: entrance photos side by side (floor plan moved to floor-plan.html) */
+.entrance-photos-row { grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 16px; }
+.entrance-photos-row figure { margin: 0; }
+.entrance-photos-row img {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.entrance-photos-row figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+@media (max-width: 640px) { .entrance-photos-row { gap: 10px; } }
+
+/* Floor-plan page (unlisted) */
+.floor-plan-page { margin: 16px 0 0; max-width: 1000px; }
+.floor-plan-page img { display: block; width: 100%; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
+.floor-plan-page figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+/* Join us page */
+.join-section { max-width: 760px; margin-top: 32px; }
+.join-section h2 { margin-bottom: 8px; }
