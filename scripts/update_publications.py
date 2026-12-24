@@ -19,7 +19,8 @@ Your manual edits are kept
   Entries already in data/publications.json are matched by PMID. These fields
   are never overwritten: "links", "notes", "hidden", and anything at all in an
   entry marked "locked": true. Entries without a PMID (added by hand) are kept
-  as they are.
+  as they are, until PubMed has a record with the same DOI; then that record
+  replaces them.
   To hide a paper from the website, add "hidden": true to it.
   To fix authors/equal contribution by hand, edit the entry and add "locked": true.
 
@@ -297,7 +298,10 @@ def main():
                     r[key] = old[key]
         out.append(r)
 
-    out += manual
+    # A hand-added entry (e.g. a new preprint) is dropped once PubMed has the
+    # same DOI, so it doesn't appear twice.
+    pubmed_dois = set(str(p.get("doi", "")).lower() for p in out if p.get("doi"))
+    out += [p for p in manual if str(p.get("doi", "")).lower() not in pubmed_dois]
     out.sort(key=lambda p: (-(p.get("year") or 0), -(p.get("_month") or 0), p.get("title", "")))
     for p in out:
         p.pop("_month", None)

@@ -1,5 +1,13 @@
 [
   {
+    "authors": ["Varma A", "Bozhanova NG", "Morris JF", "Looger LL"],
+    "title": "An endogenous viral capsid-derived gene in the nervous systems of coleoid cephalopods",
+    "journal": "bioRxiv",
+    "year": 2026,
+    "doi": "10.64898/2026.12.11.773465",
+    "preprint": true
+  },
+  {
     "authors": ["Beebe L", "Tian L", "Looger LL"],
     "title": "Combined Image-Based Profiling and Biochemical Analysis of GCaMP Overexpression Effects on Mammalian Cells",
     "journal": "bioRxiv",
