@@ -13,3 +13,8 @@ assets/img/contact/south_2.jpg
 # Private editing notes (not published)
 NOTES.md
 .claude/resources-preview.png
+
+# Original pet photos (only the cropped lowercase .jpg copies are published)
+assets/img/pets/*.heic
+assets/img/pets/*.jpeg
+assets/img/pets/*.png

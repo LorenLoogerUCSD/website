@@ -507,7 +507,10 @@
       "title": "Lab pets",
       "pets": true,
       "members": [
-        { "name": "Smokey", "photo": "assets/img/pets/smokey.jpg" }
+        { "name": "Cara", "photo": "assets/img/pets/cara.jpg" },
+        { "name": "Millie", "photo": "assets/img/pets/millie.jpg" },
+        { "name": "Smokey", "photo": "assets/img/pets/smokey.jpg" },
+        { "name": "TomTom", "photo": "assets/img/pets/tomtom.jpg" }
       ]
     },
     {
