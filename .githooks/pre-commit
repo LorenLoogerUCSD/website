@@ -31,3 +31,25 @@ stamp() {
 
 stamp assets/js/site.js
 stamp assets/css/style.css
+
+# Images: when an image under assets/img/ is added or changed in a commit,
+# stamp its links in the data files and pages, e.g. lab-group.jpg?v=1a2b3c4d,
+# so browsers show the new picture instead of a cached old one. (Slideshow
+# and people photos are loaded by script, which a hard refresh doesn't reload.)
+stamp_images() {
+  git diff --cached --name-only --diff-filter=AM -- 'assets/img/*' | while read -r img; do
+    version=$(git show ":$img" | git hash-object --stdin | cut -c1-8)
+    for file in data/*.json *.html; do
+      [ -f "$file" ] || continue
+      before=$(git hash-object "$file")
+      IMG="$img" VERSION="$version" perl -pi -e \
+        's/\Q$ENV{IMG}\E(\?v=[0-9a-f]*)?"/$ENV{IMG}?v=$ENV{VERSION}"/g' "$file"
+      if [ "$(git hash-object "$file")" != "$before" ]; then
+        git add "$file"
+        echo "cache-busting: $file -> $img?v=$version"
+      fi
+    done
+  done
+}
+
+stamp_images

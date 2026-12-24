@@ -1,7 +1,7 @@
 [
   {
-    "src": "assets/img/slides/lab-group.jpg",
-    "mobileSrc": "assets/img/slides/lab-group-mobile.jpg",
+    "src": "assets/img/slides/lab-group.jpg?v=e819a242",
+    "mobileSrc": "assets/img/slides/lab-group-mobile.jpg?v=d6f01b28",
     "alt": "Looger Lab members standing together in front of a decorated holiday tree",
     "caption": "The Looger Lab"
   },
