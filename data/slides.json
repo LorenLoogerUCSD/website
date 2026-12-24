@@ -1,5 +1,11 @@
 [
   {
+    "src": "assets/img/slides/lab-group.jpg",
+    "mobileSrc": "assets/img/slides/lab-group-mobile.jpg",
+    "alt": "Looger Lab members standing together in front of a decorated holiday tree",
+    "caption": "The Looger Lab"
+  },
+  {
     "src": "assets/img/slides/hummingbird.jpg",
     "alt": "Anna’s hummingbird",
     "caption": "Anna’s hummingbird",

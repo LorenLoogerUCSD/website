@@ -718,6 +718,17 @@
 
   var SLIDE_SECONDS = 6;
 
+  // A slide may have "mobileSrc": a separate 4:3 crop shown on phones, where
+  // the banner is 4:3 instead of 21:9 (see .slideshow in style.css).
+  function slideImage(s, i) {
+    var img = el("img", { src: s.src, alt: s.alt || s.caption || "", loading: i === 0 ? "eager" : "lazy" });
+    if (!s.mobileSrc) return img;
+    return el("picture", null, [
+      el("source", { media: "(max-width: 600px)", srcset: s.mobileSrc }),
+      img
+    ]);
+  }
+
   function renderSlideshow(target) {
     loadJSON("data/slides.json").then(function (slides) {
       slides = (slides || []).filter(function (s) { return s.src; });
@@ -740,7 +751,7 @@
           "aria-label": (i + 1) + " of " + slides.length,
           "aria-hidden": i === 0 ? "false" : "true"
         }, [
-          el("img", { src: s.src, alt: s.alt || s.caption || "", loading: i === 0 ? "eager" : "lazy" }),
+          slideImage(s, i),
           (s.caption || credit) ? el("figcaption", null, [
             s.caption ? el("span", { class: "slide-caption", text: s.caption }) : null,
             credit
